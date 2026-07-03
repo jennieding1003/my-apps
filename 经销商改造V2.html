@@ -212,13 +212,31 @@
         <div class="lbl">合作性质:</div>
         <div><select class="ipt req"><option>请选择</option><option>直营</option><option>加盟</option><option selected>个体</option></select></div>
 
+        <div class="sec-divider"></div>
+        <div class="full" style="margin-bottom:2px;"><span class="badge-new">新增 · 联系人拆分为两类</span> <span style="font-size:11px;color:#999;">经销商联系人＝合同主体（随主体共享）;紧急联系人＝门店店长（随门店维护）</span></div>
+
+        <div class="full" style="font-weight:bold;color:#2f5fa8;margin:2px 0;">① 经销商联系人（合同主体）<span style="font-weight:normal;font-size:11px;color:#999;margin-left:8px;">签约 / 经办人,随主体唯一、名下所有门店共享【主体级】</span></div>
+
+        <div class="lbl">联系人姓名:</div>
+        <div><input class="ipt req" value="王雷鸣" placeholder="合同签约 / 经办人"></div>
         <div class="lbl">联系手机:</div>
         <div><input class="ipt req" value="13696955611"></div>
+
         <div class="lbl">联系固话:</div>
         <div><input class="ipt"></div>
+        <div class="lbl">邮箱:</div>
+        <div><input class="ipt"></div>
+
+        <div class="sec-divider"></div>
+        <div class="full" style="font-weight:bold;color:#2f5fa8;margin:2px 0;">② 紧急联系人（门店店长）<span style="font-weight:normal;font-size:11px;color:#999;margin-left:8px;">项目 / 门店现场负责人,随门店关联维护、各门店可不同【关联级】</span></div>
+
+        <div class="lbl">联系人姓名:</div>
+        <div><input class="ipt req" placeholder="请输入店长姓名"></div>
+        <div class="lbl">联系手机:</div>
+        <div><input class="ipt req" placeholder="请输入店长手机"></div>
 
         <div class="lbl">职务:</div>
-        <div><select class="ipt req"><option>请选择</option><option selected>门店店长</option></select></div>
+        <div><select class="ipt req"><option>请选择</option><option selected>门店店长</option><option>店长助理</option><option>区域负责人</option><option>其他</option></select></div>
         <div class="lbl">邮箱:</div>
         <div><input class="ipt"></div>
 
@@ -274,6 +292,16 @@
       <li>附件拆清楚:<span class="key">身份证附件</span>(个人 = 本人、公司 = 法人 / 经办人,<b>两种情形都必传</b>)、<span class="key">营业执照附件</span>(仅公司)、<span class="key">商标注册证</span>(属品牌,关联级),三者分开,修正原"身份证传进商标注册证栏"的错位。</li>
       <li>原 <code>公司性质</code> 字段(下拉选项:直营 / 加盟 / 个体)语义实为合作模式,本次改名为 <span class="key">合作性质</span>(网批与库一致);其中"个体"与新增的"主体类型 = 个人"含义重叠,属历史选项,可在数据治理时逐步收敛。法律性质(个人 / 公司)统一交给新的<span class="key">主体类型</span>字段承担。</li>
     </ul>
+
+    <h4>5. 联系人拆分为两类 <span class="tag">新增</span></h4>
+    <div class="core">
+      <ul style="margin:0;">
+        <li>原来只有一组联系人字段(联系手机 / 职务),把"签合同的人"与"现场店长"混在一起、语义不清。本次拆为<span class="key">两类联系人</span>,并按层级归位:</li>
+        <li><span class="key">经销商联系人(合同主体)</span> → 归 <span class="key">主体级</span>:签约 / 经办人,往往就是合同乙方主体本人或其经办人;随证件号唯一主体走,<b>名下所有门店共享,维护一次即可</b>。字段:联系人姓名(必填)、联系手机(必填)、联系固话、邮箱。个人主体默认＝承租人本人。</li>
+        <li><span class="key">紧急联系人(门店店长)</span> → 归 <span class="key">关联级</span>:每个门店 / 项目现场负责人(往往是店长),用于现场突发事项对接;<b>各门店可不同,随品牌 / 门店关联各自维护</b>。字段:联系人姓名(必填)、联系手机(必填)、职务(下拉,默认门店店长)、邮箱。</li>
+        <li>合并主体时:经销商联系人属主体级,按字段二选一核对;紧急联系人属关联级,<span class="key">随各自门店关联原样迁入、互不覆盖</span>。</li>
+      </ul>
+    </div>
   </div>
 </div>
 
@@ -311,10 +339,10 @@
         <tr class="expand">
           <td colspan="7"><div class="exp-inner">
             <table class="rel-table">
-              <thead><tr><th>项目</th><th>品牌</th><th>合作性质</th><th>合同号</th><th>状态</th></tr></thead>
+              <thead><tr><th>项目</th><th>品牌</th><th>合作性质</th><th>合同号</th><th>紧急联系人(店长)</th><th>状态</th></tr></thead>
               <tbody>
-                <tr><td>厦门宝龙一城</td><td>熘脯先生</td><td>个体</td><td>HT-2026-0731</td><td><span class="status on">在营</span></td></tr>
-                <tr><td>福州仓山宝龙</td><td>老王风味小吃</td><td>个体</td><td>HT-2024-0188</td><td><span class="status off">已撤场</span></td></tr>
+                <tr><td>厦门宝龙一城</td><td>熘脯先生</td><td>个体</td><td>HT-2026-0731</td><td>陈敏 · 13800138000</td><td><span class="status on">在营</span></td></tr>
+                <tr><td>福州仓山宝龙</td><td>老王风味小吃</td><td>个体</td><td>HT-2024-0188</td><td>林涛 · 13566667777</td><td><span class="status off">已撤场</span></td></tr>
               </tbody>
             </table>
             <div class="edit-card">
@@ -323,7 +351,9 @@
                 <div>主体类型:</div><div><select><option>个人</option></select></div>
                 <div>身份证号:</div><div style="display:flex;gap:8px;align-items:center;"><input class="ro" value="350203********8617" readonly style="flex:1;"><span class="link" onclick="correctId()">更正</span></div>
                 <div>名称:</div><div><input value="王雷鸣"></div>
-                <div>联系手机:</div><div><input value="13696955611"></div>
+                <div>经销商联系人:</div><div><input value="王雷鸣"></div>
+                <div>联系人手机:</div><div><input value="13696955611"></div>
+                <div>联系人邮箱:</div><div><input placeholder="选填"></div>
                 <div>开票名称:</div><div><input value="王雷鸣"></div>
                 <div>开户银行:</div><div><input></div>
                 <div>开户账号:</div><div><input></div>
@@ -350,10 +380,10 @@
         <tr class="expand">
           <td colspan="7"><div class="exp-inner">
             <table class="rel-table">
-              <thead><tr><th>项目</th><th>品牌</th><th>合作性质</th><th>合同号</th><th>状态</th></tr></thead>
+              <thead><tr><th>项目</th><th>品牌</th><th>合作性质</th><th>合同号</th><th>紧急联系人(店长)</th><th>状态</th></tr></thead>
               <tbody>
-                <tr><td>郑州宝龙</td><td>太平鸟 PEACEBIRD</td><td>加盟</td><td>HT-2025-0451</td><td><span class="status on">在营</span></td></tr>
-                <tr><td>上海宝龙</td><td>乐町 LEDIN</td><td>加盟</td><td>HT-2025-0620</td><td><span class="status on">在营</span></td></tr>
+                <tr><td>郑州宝龙</td><td>太平鸟 PEACEBIRD</td><td>加盟</td><td>HT-2025-0451</td><td>赵磊 · 13911112222</td><td><span class="status on">在营</span></td></tr>
+                <tr><td>上海宝龙</td><td>乐町 LEDIN</td><td>加盟</td><td>HT-2025-0620</td><td>孙倩 · 13733334444</td><td><span class="status on">在营</span></td></tr>
               </tbody>
             </table>
             <div class="edit-card">
@@ -362,6 +392,8 @@
                 <div>主体类型:</div><div><select><option>公司</option></select></div>
                 <div>统一社会信用代码:</div><div style="display:flex;gap:8px;align-items:center;"><input class="ro" value="913100********K7" readonly style="flex:1;"><span class="link" onclick="correctId()">更正</span></div>
                 <div>名称:</div><div><input value="上海太平鸟时尚女装公司"></div>
+                <div>经销商联系人:</div><div><input value="周霞（招商经办人）"></div>
+                <div>联系人手机:</div><div><input value="13822223333"></div>
                 <div>联系电话:</div><div><input value="021-62888000"></div>
                 <div>开票名称:</div><div><input value="上海太平鸟时尚女装有限公司"></div>
                 <div>开户银行:</div><div><input value="招商银行上海分行"></div>
@@ -425,8 +457,8 @@
 
     <h4>3. 数据分两级维护(与网批字段对应) <span class="tag">同步</span></h4>
     <ul>
-      <li><span class="key">主体级</span>(名称、证件号、证件附件、开票信息、银行账户):只维护一次,名下所有关联共享——改一次,名下所有门店同步。</li>
-      <li><span class="key">关联级</span>(品牌、项目、合同、申请类型、<span class="key">合作性质</span>、标准面积、店型、门店联系人 / 职务):每条品牌关联各自维护,展开行里按品牌逐行列出。</li>
+      <li><span class="key">主体级</span>(名称、证件号、证件附件、<span class="key">经销商联系人</span>、开票信息、银行账户):只维护一次,名下所有关联共享——改一次,名下所有门店同步。</li>
+      <li><span class="key">关联级</span>(品牌、项目、合同、申请类型、<span class="key">合作性质</span>、标准面积、店型、<span class="key">紧急联系人(门店店长)</span>):每条品牌关联各自维护,展开行里按品牌逐行列出;其中紧急联系人各门店可不同。</li>
       <li>随网批同步:原列表中的"公司性质"列改名为 <span class="key">合作性质</span>(直营 / 加盟 / 个体);因同一主体在不同品牌的合作性质可不同,该字段归<span class="key">关联级</span>,放在展开的品牌关联表内,不放主体级。</li>
     </ul>
 
@@ -477,8 +509,13 @@
           <td><label class="adopt"><input type="radio" name="f_name" checked> 采用</label>郑州木兰世家</td>
           <td><label class="adopt"><input type="radio" name="f_name"> 采用</label>木兰世家(郑州)</td>
         </tr>
+        <tr class="conflict">
+          <td class="field">经销商联系人</td>
+          <td><label class="adopt"><input type="radio" name="f_ct" checked> 采用</label>王建军</td>
+          <td><label class="adopt"><input type="radio" name="f_ct"> 采用</label>王建军（招商）</td>
+        </tr>
         <tr>
-          <td class="field">联系手机</td>
+          <td class="field">联系人手机</td>
           <td><label class="adopt"><input type="radio" name="f_tel" checked> 采用</label>13800000001</td>
           <td><label class="adopt"><input type="radio" name="f_tel"> 采用</label>13800000002</td>
         </tr>
@@ -503,9 +540,10 @@
     <div class="mg-rel">
       <div class="h">合并后该主体下的品牌关联(2 条,自动去重)</div>
       <ul>
-        <li>郑州宝龙 / 木兰世家 · 加盟 · HT-2023-0307 · 在营　<span class="from">（来自 A）</span></li>
-        <li>郑州宝龙 / 木兰世家童装 · 加盟 · HT-2021-0112 · 已撤场　<span class="from">（来自 B,迁入）</span></li>
+        <li>郑州宝龙 / 木兰世家 · 加盟 · HT-2023-0307 · 在营 · 紧急联系人 郑刚(店长)/13900001111　<span class="from">（来自 A）</span></li>
+        <li>郑州宝龙 / 木兰世家童装 · 加盟 · HT-2021-0112 · 已撤场 · 紧急联系人 李娜(店长)/13900002222　<span class="from">（来自 B,迁入）</span></li>
       </ul>
+      <div class="from" style="margin-top:6px;">说明:经销商联系人属主体级,合并时按上表二选一;紧急联系人(门店店长)属关联级,随各自门店关联原样迁入、互不覆盖。</div>
     </div>
 
     <div class="mg-preview" id="mgPreview"></div>
@@ -537,9 +575,10 @@
         <tr><td>营业执照附件</td><td>主体级</td><td>附件</td><td class="must">公司</td><td>仅公司,作为统一社会信用代码的证明 <span class="tg-new">新增</span></td></tr>
         <tr><td>名称</td><td>主体级</td><td>文本</td><td class="must">是</td><td>个人 = 承租人姓名(单一人名);公司 = 公司名称(合同乙方主体)</td></tr>
         <tr><td>法人</td><td>主体级</td><td>文本</td><td class="must">公司</td><td>仅公司填写(法定代表人);<b>个人不适用,字段隐藏</b></td></tr>
-        <tr><td>联系手机</td><td>主体级</td><td>文本</td><td class="must">是</td><td>手机号格式</td></tr>
-        <tr><td>联系固话</td><td>主体级</td><td>文本</td><td class="opt">否</td><td>—</td></tr>
-        <tr><td>邮箱</td><td>主体级</td><td>文本</td><td class="opt">否</td><td>邮箱格式</td></tr>
+        <tr><td>经销商联系人(姓名)</td><td>主体级</td><td>文本</td><td class="must">是</td><td>合同主体联系人(签约 / 经办人),随主体唯一、名下所有门店共享;个人主体默认＝承租人本人 <span class="tg-new">新增</span></td></tr>
+        <tr><td>经销商联系人手机</td><td>主体级</td><td>文本</td><td class="must">是</td><td>手机号格式(原"联系手机"归入经销商联系人) <span class="tg-new">改名</span></td></tr>
+        <tr><td>经销商联系人固话</td><td>主体级</td><td>文本</td><td class="opt">否</td><td>—</td></tr>
+        <tr><td>经销商联系人邮箱</td><td>主体级</td><td>文本</td><td class="opt">否</td><td>邮箱格式</td></tr>
         <tr><td>开票名称</td><td>主体级</td><td>文本</td><td class="opt">否</td><td>开票时必填</td></tr>
         <tr><td>开票税号</td><td>主体级</td><td>文本</td><td class="opt">否</td><td>公司通常等于统一社会信用代码</td></tr>
         <tr><td>开户银行 / 账号</td><td>主体级</td><td>文本</td><td class="opt">否</td><td>结算用</td></tr>
@@ -553,7 +592,9 @@
         <tr><td>标准面积</td><td>关联级</td><td>下拉(只读)</td><td class="must">是</td><td>由所选品牌主数据自动带出,非手填</td></tr>
         <tr><td>店型</td><td>关联级</td><td>下拉(只读)</td><td class="must">是</td><td>由所选品牌主数据自动带出,非手填</td></tr>
         <tr><td>合作性质</td><td>关联级</td><td>下拉</td><td class="must">是</td><td>直营 / 加盟 / 个体;同一主体不同品牌可不同(原"公司性质"改名) <span class="tg-new">改名</span></td></tr>
-        <tr><td>门店联系人 / 职务</td><td>关联级</td><td>文本 / 下拉</td><td class="opt">否</td><td>各门店可不同</td></tr>
+        <tr><td>紧急联系人(姓名)</td><td>关联级</td><td>文本</td><td class="must">是</td><td>门店 / 项目现场负责人(往往是店长),随门店关联维护、各门店可不同(由原"门店联系人"明确为紧急联系人) <span class="tg-new">改名</span></td></tr>
+        <tr><td>紧急联系人手机</td><td>关联级</td><td>文本</td><td class="must">是</td><td>手机号格式;现场突发事项直接联系 <span class="tg-new">新增</span></td></tr>
+        <tr><td>紧急联系人职务</td><td>关联级</td><td>下拉</td><td class="opt">否</td><td>门店店长 / 店长助理 / 区域负责人 / 其他,默认门店店长 <span class="tg-new">新增</span></td></tr>
         <tr><td>经营地址</td><td>关联级</td><td>文本</td><td class="must">是</td><td>本次门店地址</td></tr>
         <tr><td>关联理由</td><td>关联级</td><td>文本域</td><td class="must">是</td><td>—</td></tr>
         <tr><td>商标注册证(附件)</td><td>关联级</td><td>附件</td><td class="opt">否</td><td>属品牌</td></tr>
